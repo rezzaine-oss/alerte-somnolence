@@ -69,7 +69,7 @@ input[type=range]{flex:1}
   <input type="range" id="sW3" min="3" max="10" step="0.5" value="5.0">
   <label>Visage absent avant alerte (s) <output id="oLost">3.0</output></label>
   <input type="range" id="sLost" min="1" max="8" step="0.5" value="3.0">
-  <p>Ouverture des yeux mesurée : <span id="dbg">–</span></p>
+  <p>Ouverture des yeux mesurée : <span id="mesure">–</span></p>
 </details>
 
 <script type="module">
@@ -183,7 +183,7 @@ function loop() {
   } else {
     lostSince ??= now;
   }
-  $("dbg").textContent = e ? `${e.toFixed(3)}${baseline ? " / normale " + baseline.toFixed(3) : ""}` : "visage non détecté";
+  $("mesure").textContent = e ? `${e.toFixed(3)}${baseline ? " / normale " + baseline.toFixed(3) : ""}` : "visage non détecté";
   if (baseline === null) { if (!face) banner.textContent = "Calibrage : placez votre visage face à la caméra"; return; }
 
   closedSince = closed ? (closedSince ?? now) : null;
